@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'">
+  <title>Sohbet Karnesi</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header>
+    <h1>Sohbet Karnesi 📊</h1>
+    <p>WhatsApp sohbetini dışa aktar, buraya yükle, istatistiklerini gör.<br>Dosyan cihazından dışarı gönderilmez.</p>
+    <label class="dugme">Sohbet dosyası seç (.txt / .zip)<input type="file" id="dosya" accept=".txt,.zip"></label>
+    <button class="dugme ikincil" id="ornek" type="button">Örneği göster</button>
+    <p class="ipucu">WhatsApp'ta sohbeti aç → menü → <b>Sohbeti dışa aktar</b> → <b>Medya olmadan</b></p>
+    <p id="durum" role="status"></p>
+  </header>
+  <main id="sonuc" hidden>
+    <label>Kimin istatistikleri? <select id="kisi"></select></label>
+    <div id="ozet" class="kartlar"></div>
+    <section>
+      <h2>Kişiler</h2>
+      <div class="kaydir">
+        <table>
+          <thead><tr><th>Kişi</th><th>Mesaj</th><th>Kelime</th><th>Medya</th><th>Sohbeti başlatma</th><th>Ortanca cevap</th><th>Emojiler</th></tr></thead>
+          <tbody id="kisiler"></tbody>
+        </table>
+      </div>
+    </section>
+    <div class="izgara">
+      <section><h2>Saatlere göre</h2><div id="saatler"></div></section>
+      <section><h2>Günlere göre</h2><div id="gunler"></div><h2>Aylara göre</h2><div id="aylar"></div></section>
+      <section><h2>En çok kullanılan kelimeler</h2><div id="kelimeler"></div></section>
+      <section><h2>En çok kullanılan emojiler</h2><div id="emojiler"></div></section>
+    </div>
+  </main>
+  <script type="module" src="uygulama.js"></script>
+</body>
+</html>

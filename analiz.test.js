@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { ayristir, ozetle } from "./analiz.js";
+
+test("Android biçimi, çok satırlı mesaj ve sistem satırı", () => {
+  const m = ayristir("12.12.2026 14:05 - Ali: merhaba\nikinci satır\n12.12.2026 14:06 - Ali gruba katıldı\n12.12.2026 14:08 - Ayşe: <Medya dahil edilmedi>");
+  assert.equal(m.length, 2);
+  assert.equal(m[0].metin, "merhaba\nikinci satır");
+  assert.equal(m[1].medya, true);
+});
+
+test("iPhone ve ABD biçimleri", () => {
+  const [a] = ayristir("‎[1.02.2026, 09:15:33] Ali: selam");
+  assert.deepEqual([a.tarih.getDate(), a.tarih.getMonth(), a.tarih.getHours()], [1, 1, 9]);
+  const [b] = ayristir("12/31/26, 11:05 PM - Bob: hi");
+  assert.deepEqual([b.tarih.getDate(), b.tarih.getMonth(), b.tarih.getHours()], [31, 11, 23]);
+});
+
+test("istatistikler ve kişi filtresi", () => {
+  const m = ayristir("01.01.2026 10:00 - Ali: kahve kahve 😂\n01.01.2026 10:04 - Ayşe: kahve\n02.01.2026 10:00 - Ayşe: selam");
+  const o = ozetle(m);
+  assert.equal(o.toplam, 3);
+  assert.deepEqual(o.kelimeler[0], ["kahve", 3]);
+  const ayse = o.kisiler.find((p) => p.ad === "Ayşe");
+  assert.deepEqual([ayse.mesaj, ayse.cevapDk, ayse.baslatma], [2, 4, 1]);
+  assert.equal(ozetle(m, "Ali").toplam, 1);
+});
