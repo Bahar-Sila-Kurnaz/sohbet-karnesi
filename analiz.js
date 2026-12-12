@@ -5,6 +5,8 @@ const MEDYA = /(dahil edilmedi|media omitted|(image|video|audio|sticker|GIF|docu
 const SISTEM = /(uçtan uca şifrel|end-to-end encrypted)/i;
 const SILINDI = /^(bu mesaj silindi|bu mesajı sildiniz|this message was deleted|you deleted this message)\.?$/i;
 const EMOJI = /\p{Extended_Pictographic}/gu;
+// Android dışı aktarımlarda işaret olmayabilir; bilinen bildirim kalıpları da tanınır.
+const BILDIRIM = /(grubu(nu)? (siz )?oluşturdu(nuz)?|sizi ekledi|kişisini ekledi|gruba eklendiniz|gruptan ayrıldı|grup (simgesini|açıklamasını|adını) .*(değiştirdi(niz)?|sildi)|created (this )?group|added you)\.?$/i;
 const GIZLENEN = new Set(("bir bu şu o da de ve ile ne ben sen biz siz mi mı mu mü ki ya için gibi çok ama daha var yok " +
   "şey kadar bi diye olan olarak her hiç beni seni bana sana onu ona bunu benim senin onun değil hem veya artık bile " +
   "sadece the and you that for with this have not but are was").split(" "));
@@ -15,7 +17,8 @@ const SOHBET_ARASI_DK = 6 * 60;
 export function ayristir(metin) {
   const ham = [];
   let son = null;
-  const temiz = metin.replace(/[‎‏‪-‮﻿]/g, "").replace(/[  ]/g, " ");
+  // iPhone, sistem bildirimlerinin başına görünmez bir işaret koyar; silmeden önce not edilir.
+  const temiz = metin.replace(/: \u200e+/g, ": \u0001").replace(/[‎‏‪-‮﻿]/g, "").replace(/[  ]/g, " ");
   for (const satir of temiz.split(/\r?\n/)) {
     const m = satir.match(SATIR);
     if (!m) {
@@ -29,7 +32,15 @@ export function ayristir(metin) {
     if (son) ham.push(son);
   }
   const ayOnce = ham.some((h) => h.b > 12); // ABD biçimi: ay/gün/yıl
-  return ham.filter((h) => !SISTEM.test(h.metin)).map((h) => {
+  for (const h of ham) {
+    const isaretli = h.metin.startsWith("\u0001");
+    h.metin = h.metin.replaceAll("\u0001", "");
+    const govde = h.metin.trim();
+    h.bildirim = SISTEM.test(govde) || BILDIRIM.test(govde) || (isaretli && !MEDYA.test(govde) && !SILINDI.test(govde));
+  }
+  // Yalnızca bildirim "gönderen" bir ad kişi değil, grubun adıdır.
+  const kisiler = new Set(ham.filter((h) => !h.bildirim).map((h) => h.kisi));
+  return ham.filter((h) => kisiler.has(h.kisi) && !SISTEM.test(h.metin)).map((h) => {
     let saat = h.saat;
     const ek = (h.ek || "").replace(/[. ]/g, "").toUpperCase();
     if ((ek === "PM" || ek === "ÖS") && saat < 12) saat += 12;

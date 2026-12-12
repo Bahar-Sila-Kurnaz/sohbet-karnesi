@@ -34,3 +34,20 @@ test("rekorlar ve ödüller", () => {
   const kazanan = Object.fromEntries(oduller(o.kisiler).map((x) => [x.ad, x.kisi]));
   assert.deepEqual([kazanan["Gece kuşu"], kazanan["Erkenci"]], ["Ali", "Ayşe"]);
 });
+
+test("grup adı kişi sayılmaz", () => {
+  const m = ayristir([
+    "[1.02.2026, 09:00:00] oris mango: \u200eMesajlar ve aramalar uçtan uca şifrelidir.",
+    "[1.02.2026, 09:00:01] oris mango: \u200eBu grubu siz oluşturdunuz",
+    "[1.02.2026, 09:00:02] oris mango: \u200eAli sizi ekledi",
+    "[1.02.2026, 09:01:00] Ali: selam",
+    "\u200e[1.02.2026, 09:02:00] Ayşe: \u200egörüntü dahil edilmedi",
+  ].join("\n"));
+  assert.deepEqual(m.map((x) => x.kisi), ["Ali", "Ayşe"]);
+  assert.equal(m[1].medya, true);
+});
+
+test("işaretsiz bildirim de grup adını kişi yapmaz", () => {
+  const m = ayristir("1.02.2026 09:00 - oris mango: Ali sizi ekledi\n1.02.2026 09:01 - Ali: selam");
+  assert.deepEqual(m.map((x) => x.kisi), ["Ali"]);
+});

@@ -1,4 +1,4 @@
-import { ayristir, ozetle, oduller, kelimeler } from "./analiz.js?v=2";
+import { ayristir, ozetle, oduller, kelimeler } from "./analiz.js?v=3";
 import { zipMetni } from "./zip.js?v=2";
 
 const $ = (id) => document.getElementById(id);
