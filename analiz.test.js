@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ayristir, ozetle } from "./analiz.js";
+import { ayristir, ozetle, oduller } from "./analiz.js";
 
 test("Android biçimi, çok satırlı mesaj ve sistem satırı", () => {
   const m = ayristir("12.12.2026 14:05 - Ali: merhaba\nikinci satır\n12.12.2026 14:06 - Ali gruba katıldı\n12.12.2026 14:08 - Ayşe: <Medya dahil edilmedi>");
@@ -24,4 +24,13 @@ test("istatistikler ve kişi filtresi", () => {
   const ayse = o.kisiler.find((p) => p.ad === "Ayşe");
   assert.deepEqual([ayse.mesaj, ayse.cevapDk, ayse.baslatma], [2, 4, 1]);
   assert.equal(ozetle(m, "Ali").toplam, 1);
+});
+
+test("rekorlar ve ödüller", () => {
+  const o = ozetle(ayristir("01.01.2026 02:00 - Ali: hahaha nasılsın?\n01.01.2026 02:01 - Ali: orada mısın\n02.01.2026 08:00 - Ayşe: günaydın\n06.01.2026 12:00 - Ali: https://ornek.com"));
+  assert.deepEqual([o.enUzunSeri, o.sessizlik, o.ilkGun], [2, 3, "2026-01-01"]);
+  const ali = o.kisiler[0];
+  assert.deepEqual([ali.gece, ali.soru, ali.gulme, ali.link, ali.ustUste], [2, 1, 1, 1, 2]);
+  const kazanan = Object.fromEntries(oduller(o.kisiler).map((x) => [x.ad, x.kisi]));
+  assert.deepEqual([kazanan["Gece kuşu"], kazanan["Erkenci"]], ["Ali", "Ayşe"]);
 });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'">
   <title>Sohbet Karnesi</title>
-  <link rel="stylesheet" href="stil.css">
+  <link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
   <header>
@@ -16,14 +16,35 @@
     <p class="ipucu">WhatsApp'ta sohbeti aç → menü → <b>Sohbeti dışa aktar</b> → <b>Medya olmadan</b></p>
     <p id="durum" role="status"></p>
   </header>
+  <main id="karsilama">
+    <h2 class="baslik">Neler öğreneceksin?</h2>
+    <div class="kartlar ozellikler">
+        <div class="kart"><i class="simge">🏆</i><b>Ödüller</b><span>Gece kuşu kim, en hızlı kim cevap veriyor, gülme şampiyonu kim?</span></div>
+        <div class="kart"><i class="simge">🔥</i><b>Rekorlar</b><span>En yoğun gün, kesintisiz en uzun seri, en uzun sessizlik.</span></div>
+        <div class="kart"><i class="simge">🗓️</i><b>Isı haritası</b><span>Haftanın hangi günü, hangi saatte konuşuyorsunuz?</span></div>
+        <div class="kart"><i class="simge">💬</i><b>Kelimeler</b><span>En çok kullanılan kelimeler ve emojiler, kelime arama.</span></div>
+        <div class="kart"><i class="simge">⚖️</i><b>Kim daha çok?</b><span>Mesaj, kelime, soru, bağlantı ve silinen mesaj karşılaştırması.</span></div>
+        <div class="kart"><i class="simge">🔒</i><b>Gizli kalır</b><span>Dosya yüklenmez, her şey tarayıcında hesaplanır.</span></div>
+    </div>
+    <h2 class="baslik">3 adımda hazır</h2>
+    <ol class="adimlar">
+        <li><b>Dışa aktar</b><span>WhatsApp'ta sohbeti aç, menüden Sohbeti dışa aktar → Medya olmadan de.</span></li>
+        <li><b>Yükle</b><span>İndirdiğin .txt ya da .zip dosyasını seç veya sayfaya sürükle.</span></li>
+        <li><b>Keşfet</b><span>İstatistiklerin anında hazır. İstersen kişiye göre filtrele.</span></li>
+    </ol>
+  </main>
   <main id="sonuc" hidden>
     <label>Kimin istatistikleri? <select id="kisi"></select></label>
     <div id="ozet" class="kartlar"></div>
+    <section id="odulBolumu"><h2>Ödüller 🏆</h2><div id="oduller" class="kartlar"></div></section>
+    <section><h2>Rekorlar</h2><div id="rekorlar" class="kartlar"></div></section>
+    <section><h2>Gün × saat ısı haritası</h2><div class="kaydir"><div id="isi" class="isi"></div></div></section>
+    <section><h2>Kelime ara</h2><input type="search" id="ara" placeholder="ör. haha" aria-label="Aranacak kelime"><div id="sonuclar"></div></section>
     <section>
       <h2>Kişiler</h2>
       <div class="kaydir">
         <table>
-          <thead><tr><th>Kişi</th><th>Mesaj</th><th>Kelime</th><th>Medya</th><th>Sohbeti başlatma</th><th>Ortanca cevap</th><th>Emojiler</th></tr></thead>
+          <thead><tr><th>Kişi</th><th>Mesaj</th><th>Kelime</th><th>Medya</th><th>Sohbeti başlatma</th><th>Ortanca cevap</th><th>Soru</th><th>Gülme</th><th>Link</th><th>Silinen</th><th>Emojiler</th></tr></thead>
           <tbody id="kisiler"></tbody>
         </table>
       </div>
@@ -35,6 +56,6 @@
       <section><h2>En çok kullanılan emojiler</h2><div id="emojiler"></div></section>
     </div>
   </main>
-  <script type="module" src="uygulama.js"></script>
+  <script type="module" src="uygulama.js?v=2"></script>
 </body>
 </html>

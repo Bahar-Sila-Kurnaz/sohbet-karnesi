@@ -23,3 +23,19 @@ th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ede9fe; whi
 .yol { background: #ede9fe; border-radius: 6px; height: .8rem; }
 .yol i { display: block; height: 100%; border-radius: 6px; background: #7c3aed; }
 .deger { text-align: right; }
+
+.baslik { text-align: center; font-size: 1.5rem; margin: 1.5rem 0 0; }
+.ozellikler { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ozellikler .kart b { font-size: 1.15rem; }
+.simge { display: block; font-style: normal; font-size: 2rem; }
+.adimlar { list-style: none; padding: 0; counter-reset: adim; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.adimlar li { counter-increment: adim; background: #fff; border-radius: 16px; padding: 1.1rem; }
+.adimlar li::before { content: counter(adim); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #7c3aed; color: #fff; font-weight: 700; }
+.adimlar b { display: block; margin: .5rem 0 .2rem; }
+section { margin: 1rem 0; }
+.izgara section { margin: 0; }
+section .kart { background: #f5f3ff; box-shadow: none; }
+section .kart b { font-size: 1.35rem; overflow-wrap: anywhere; }
+.isi { display: grid; grid-template-columns: 2.5rem repeat(24, 1fr); gap: 3px; min-width: 520px; font-size: .75rem; align-items: center; }
+.isi i { aspect-ratio: 1; border-radius: 4px; background: #6d28d9; }
+input[type=search] { font: inherit; padding: .5rem .8rem; border: 2px solid #ddd6fe; border-radius: 10px; width: 100%; max-width: 320px; margin-bottom: .6rem; }
